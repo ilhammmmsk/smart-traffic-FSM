@@ -1,0 +1,30 @@
+# Simulasi Verilog & Waveform
+*.out
+*.vvp
+*.vcd
+*.lxt2
+*.fst
+
+# Quartus / Vivado / DESim Build Artifacts
+fpga/db/
+fpga/incremental_db/
+fpga/output_files/
+fpga/simulation/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.sof
+*.pof
+*.jdi
+
+# LibreLane / OpenROAD / OpenLane Run Outputs (simpan log penting saja di docs/)
+asic/runs/
+*.log
+*.gds.bak
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/

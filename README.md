@@ -49,6 +49,7 @@ iverilog -Wall -g2012 -o sim.out rtl/*.v tb/tb_traffic_core.v
 vvp sim.out
 gtkwave wave.vcd
 
+
 ```
 
 ## 5. Hasil Simulasi & Dokumentasi Visual
@@ -56,7 +57,10 @@ gtkwave wave.vcd
 ### Waveform Simulasi (GTKWave)
 Pengujian fungsional seluruh mode operasi menggunakan *self-checking testbench* (`tb/tb_traffic_core.v`):
 
-![Waveform Semua Mode](docs/screenshots/gtkwave_all_modes.png)
+- **Ringkasan Semua Mode:**
+  ![Waveform Semua Mode](docs/screenshots/gtkwave_all_modes.png)
+- **Detail Testbench (`tb_traffic_core`):**
+  ![Waveform tb_traffic_core](docs/screenshots/wave_tb_traffic_core.png)
 
 ### Simulasi Board FPGA (DESim)
 Mapping kontrol pada panel DESim:
@@ -66,7 +70,8 @@ Mapping kontrol pada panel DESim:
 
 | Skenario Mode | Kondisi Input Utama | Indikator LED Aktif | 7-Segment | Tangkapan Layar |
 | :--- | :--- | :--- | :--- | :--- |
-| **Normal (Jalur B Hijau)** | Semua SW `0`, KEY `1` | Jalur B Hijau (`[3]`), Jalur A Merah (`[2]`), Penyeberang Merah (`[6]`) | Aktif | ![Jalur B Hijau](docs/screenshots/desim_hijau_jalur_b.png) |
-| **Permintaan Penyeberang** | `KEY[1]` ditekan | `ind_ped_wait` (`[9]`) menyala menunggu fase aman | Aktif | ![Penyeberang](docs/screenshots/desim_ped_wait.png) |
+| **Normal (Jalur A Hijau)** | Semua SW `0`, KEY `1` | Jalur A Hijau (`[0]`), Jalur B Merah (`[5]`), Penyeberang Merah (`[6]`) | Aktif | ![Jalur A Hijau](docs/screenshots/desim_hijau_jalur_a.png) |
+| **Transisi (Jalur A Kuning)** | Semua SW `0`, KEY `1` | Jalur A Kuning (`[1]`), Jalur B Merah (`[5]`), Penyeberang Merah (`[6]`) | Aktif | ![Jalur A Kuning](docs/screenshots/desim_kuning_jalur_a.png) |
+| **Penyeberang Berjalan** | `KEY[1]` ditekan | Lampu Penyeberang Hijau (`[7]`), Jalur A & B Merah (`[2],[5]`) | Aktif | ![Penyeberang Berjalan](docs/screenshots/desim_ped_walk.png) |
 | **Perpanjangan Hijau (Padat)** | `SW[0] = 1` saat Jalur A hijau | `ind_ext_active` (`[8]`), Jalur A Hijau (`[0]`), Jalur B & Penyeberang Merah (`[5],[6]`) | Aktif | ![Padat](docs/screenshots/desim_dense_ext.png) |
 | **Mode Malam** | `SW[9] = 1` (override) | Kuning berkedip (`[4],[1]`), Penyeberang Merah (`[6]`) | Padam | ![Mode Malam](docs/screenshots/desim_night_mode.png) |

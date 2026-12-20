@@ -59,6 +59,11 @@ module input_sync_debounce #(
         if (!rst_n) begin
             db_cnt    <= 4'd0;
             btn_clean <= 1'b0;
+        end else if (sw_night_sync && sync_btn[1]) begin
+            // Serap penekanan saat Night Mode ke state debounce tanpa
+            // mengantrekannya. Wajib ada pelepasan valid sebelum edge baru.
+            db_cnt    <= 4'd0;
+            btn_clean <= 1'b1;
         end else begin
             if (sync_btn[1] == btn_clean) begin
                 db_cnt <= 4'd0;
@@ -77,6 +82,9 @@ module input_sync_debounce #(
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             btn_clean_d <= 1'b0;
+        else if (sw_night_sync && sync_btn[1])
+            // Serap edge yang diblokir agar tidak muncul setelah Night Mode.
+            btn_clean_d <= 1'b1;
         else
             btn_clean_d <= btn_clean;
     end

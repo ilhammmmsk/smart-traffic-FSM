@@ -76,5 +76,6 @@ module datapath #(
     assign bcd_tens = (timer_val >= 6'd20) ? 4'd2 :
                       (timer_val >= 6'd10) ? 4'd1 : 4'd0;
     assign bcd_ones = ones_rem[3:0];
+    wire unused_ones_rem = &{1'b0, ones_rem[5:4]};
 
 endmodule

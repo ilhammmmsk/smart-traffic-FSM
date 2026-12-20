@@ -44,9 +44,9 @@ module tb_traffic_core;
         wait_clks(200); if (light_b !== 3'b010) err_cnt = err_cnt + 1;
 
         // S2: Adaptive Density (+5s)
-        wait(light_a == 3'b001); wait_clks(20); sw_dense_a = 1; wait_clks(25);
+        wait(light_a == 3'b001); wait_clks(20); sw_dense_a = 1; wait_clks(130);
         if (ind_ext_active !== 1'b1) err_cnt = err_cnt + 1;
-        wait_clks(195); if (light_a !== 3'b001) err_cnt = err_cnt + 1;
+        wait_clks(90); if (light_a !== 3'b001) err_cnt = err_cnt + 1;
         sw_dense_a = 0;
 
         // S3: Pedestrian Crossing

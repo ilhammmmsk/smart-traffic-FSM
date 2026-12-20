@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="Block-Diagram-Architecture" name="Block Diagram Architecture">
+    <mxGraphModel dx="1830" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1830" pageHeight="1180" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="label1" value="SMART TRAFFIC LIGHT CONTROLLER — Block Diagram Architecture" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=29;fontColor=#24354B;fontStyle=1;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="30" y="12" width="1770" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="ApSisDig TK 48-07  |  Ilham Surya Kusuma · Role 1  |  RTL traffic_core · 16 port I/O · 3 submodul · 11 net internal" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=16;fontColor=#637286;fontStyle=0;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1770" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="" style="rounded=1;arcSize=3;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;dashed=1;dashPattern=8 5;" vertex="1" parent="1">
+          <mxGeometry x="248" y="115" width="1235" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" value="traffic_core.v  |  default parameter 6-bit: T_GREEN=10 · T_EXT=5 · T_YELLOW=3 · T_ALL_RED=2 · T_PED=8" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=16;fontColor=#24354B;fontStyle=1;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="268" y="123" width="1190" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="clock" value="&lt;b&gt;CLOCK &amp;amp; RESET&lt;/b&gt;&lt;br&gt;clk&lt;br&gt;rst_n (active-low)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="161" width="193" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="raw" value="&lt;b&gt;INPUT ASINKRON&lt;/b&gt;&lt;br&gt;btn_ped&lt;br&gt;sw_dense_a&lt;br&gt;sw_dense_b&lt;br&gt;sw_night" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#EFF6FF;strokeColor=#2563A6;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="346" width="193" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="tick" value="&lt;b&gt;TIMEBASE ENABLE&lt;/b&gt;&lt;br&gt;tick_1hz · 1 detik&lt;br&gt;tick_2hz · 0,5 detik&lt;br&gt;&lt;font color=&quot;#637286&quot;&gt;Pulsa 1 siklus clk&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#ECFDF5;strokeColor=#247755;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="25" y="855" width="193" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" value="&lt;b&gt;&lt;font color=&quot;#1D4F91&quot; style=&quot;font-size:20px&quot;&gt;input_sync_debounce&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;u_input_sync&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Sinkronisasi:&lt;/b&gt; 2 FF per input (4 kanal)&lt;br&gt;&lt;b&gt;Debounce:&lt;/b&gt; db_cnt[3:0], DEBOUNCE_MAX=8&lt;br&gt;9 sampel berurutan ≠ btn_clean (normal)&lt;br&gt;&lt;b&gt;Edge:&lt;/b&gt; btn_ped_pulse = btn_clean &amp;amp; ~btn_clean_d&lt;br&gt;&lt;br&gt;&lt;b&gt;Night:&lt;/b&gt; jika sw_night_sync &amp;amp;&amp;amp; sync_btn[1], set btn_clean dan btn_clean_d = 1; db_cnt = 0.&lt;br&gt;&lt;b&gt;Queue:&lt;/b&gt; clear_ped || sw_night_sync → P=0;&lt;br&gt;jika btn_ped_pulse → P=1." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#EAF3FF;strokeColor=#2563A6;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;fontSize=15;spacing=13;" vertex="1" parent="1">
+          <mxGeometry x="285" y="316" width="400" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="fsm" value="&lt;b&gt;&lt;font color=&quot;#8A4B10&quot; style=&quot;font-size:20px&quot;&gt;fsm_controller&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;u_fsm_ctrl&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Register state[2:0] · 8 state&lt;br&gt;• Night override dari semua state&lt;br&gt;• Seleksi P di S3; S6 untuk pedestrian&lt;br&gt;• load_timer = (next_state != state)&lt;br&gt;• load_val memilih durasi transisi&lt;br&gt;• is_green_state=1 di S1/S4&lt;br&gt;• active_dense = sensor jalur aktif&lt;br&gt;• Dekode lampu, blank, dan status&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#8A4B10&quot;&gt;T_GREEN, T_YELLOW, T_ALL_RED, T_PED&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFF1DB;strokeColor=#A15D16;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="895" y="316" width="350" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="dp" value="&lt;b&gt;&lt;font color=&quot;#176344&quot; style=&quot;font-size:20px&quot;&gt;datapath&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;u_datapath&lt;/b&gt;&lt;br&gt;&lt;br&gt;• timer_val[5:0] · down-counter&lt;br&gt;• ext_used · maksimum 1 ekstensi per fase&lt;br&gt;• can_extend: hijau, !ext_used, padat, !P,&lt;br&gt;&amp;nbsp; 0 &amp;lt; timer_val ≤ 3&lt;br&gt;• Saat ekstensi: timer + T_EXT − tick_1hz&lt;br&gt;• timer_zero = (timer_val == 0)&lt;br&gt;• Blink toggle setiap tick_2hz&lt;br&gt;• BCD 0–29: bcd_tens, ones_rem[3:0]&lt;br&gt;• unused_ones_rem: terminasi bit untuk lint&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#176344&quot;&gt;T_EXT dan T_ALL_RED&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#E4F6EB;strokeColor=#247755;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="895" y="770" width="350" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="map" value="&lt;b&gt;PEMETAAN PORT&lt;/b&gt;&lt;br&gt;btn_ped → btn_ped_raw&lt;br&gt;sw_dense_a → sw_dense_a_raw&lt;br&gt;sw_dense_b → sw_dense_b_raw&lt;br&gt;sw_night → sw_night_raw&lt;br&gt;Ke FSM: sw_dense_a_sync → sw_dense_a;&lt;br&gt;sw_dense_b_sync → sw_dense_b; sw_night_sync → sw_night" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;fontSize=13;spacing=10;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="285" y="668" width="400" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="out_fsm" value="&lt;b&gt;OUTPUT FSM&lt;/b&gt;&lt;br&gt;light_a[2:0]&lt;br&gt;light_b[2:0]&lt;br&gt;light_ped[1:0]&lt;br&gt;disp_blank&lt;br&gt;ind_ped_wait" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFF6EA;strokeColor=#A15D16;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="380" width="285" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="out_dp" value="&lt;b&gt;OUTPUT DATAPATH&lt;/b&gt;&lt;br&gt;bcd_tens[3:0]&lt;br&gt;bcd_ones[3:0]&lt;br&gt;ind_ext_active" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#EDF9F1;strokeColor=#247755;strokeWidth=2;fontSize=16;fontColor=#24354B;fontFamily=Helvetica;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="853" width="285" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sync" value="" style="ellipse;fillColor=none;strokeColor=none;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="484" y="207" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fsm" value="" style="ellipse;fillColor=none;strokeColor=none;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1069" y="207" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_feed" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#637286;strokeWidth=2;endArrow=none;endFill=1;jettySize=auto;orthogonalLoop=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="clock" target="c_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_trunk" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#637286;strokeWidth=2;endArrow=none;endFill=1;jettySize=auto;orthogonalLoop=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="c_sync" target="c_fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_sync" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#637286;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;dashed=1;dashPattern=6 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_sync" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_fsm" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#637286;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;dashed=1;dashPattern=6 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_fsm" target="fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_dp" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#637286;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;dashed=1;dashPattern=6 4;entryX=1;entryY=0.08064516129032258;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_fsm" target="dp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="208" />
+              <mxPoint x="1330" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="clock_sync_dot" value="" style="ellipse;fillColor=#637286;strokeColor=#637286;" vertex="1" parent="1">
+          <mxGeometry x="481" y="204" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="clock_fsm_dot" value="" style="ellipse;fillColor=#637286;strokeColor=#637286;" vertex="1" parent="1">
+          <mxGeometry x="1066" y="204" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="label4" value="clk, rst_n · masing-masing 1 bit" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#637286;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="610" y="173" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="raw_in" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#2563A6;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3125;entryDx=0;entryDy=0;" edge="1" parent="1" source="raw" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label5" value="4 × 1 bit" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#2563A6;fontStyle=0;spacing=3;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="218" y="386" width="67" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clear" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#A15D16;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=0;exitY=0.07741935483870968;exitDx=0;exitDy=0;entryX=1;entryY=0.07317073170731707;entryDx=0;entryDy=0;" edge="1" parent="1" source="fsm" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label6" value="clear_ped" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#A15D16;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="706" y="311" width="169" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_switches" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#2563A6;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.3353658536585366;exitDx=0;exitDy=0;entryX=0;entryY=0.3548387096774194;entryDx=0;entryDy=0;" edge="1" parent="1" source="sync" target="fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label7" value="sw_dense_a_sync&lt;br&gt;sw_dense_b_sync&lt;br&gt;sw_night_sync" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#2563A6;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="696" y="350" width="189" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="ped_junction" value="" style="ellipse;fillColor=none;strokeColor=none;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="789" y="534" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="ped_trunk" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#8052A3;strokeWidth=2;endArrow=none;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.6676829268292683;exitDx=0;exitDy=0;" edge="1" parent="1" source="sync" target="ped_junction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ped_fsm" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#8052A3;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;entryX=0;entryY=0.7064516129032258;entryDx=0;entryDy=0;" edge="1" parent="1" source="ped_junction" target="fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ped_dp" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#8052A3;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;entryX=0;entryY=0.14516129032258066;entryDx=0;entryDy=0;" edge="1" parent="1" source="ped_junction" target="dp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ped_dot" value="" style="ellipse;fillColor=#8052A3;strokeColor=#8052A3;" vertex="1" parent="1">
+          <mxGeometry x="785" y="530" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="label8" value="ped_req_flag (P)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#8052A3;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="702" y="503" width="176" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="label9" value="ped_req_flag" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#8052A3;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="692" y="784" width="187" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="control" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#A15D16;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fsm" target="dp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label10" value="load_timer&lt;br&gt;load_val[5:0]&lt;br&gt;is_green_state&lt;br&gt;active_dense" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#A15D16;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="817" y="646" width="150" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#247755;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=0.77;exitY=0;exitDx=0;exitDy=0;entryX=0.77;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp" target="fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label11" value="timer_zero&lt;br&gt;blink_state" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#247755;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1171" y="670" width="126" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="tick_dp" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#247755;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45161290322580644;entryDx=0;entryDy=0;" edge="1" parent="1" source="tick" target="dp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label12" value="tick_1hz, tick_2hz (masing-masing 1 bit)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#247755;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="295" y="873" width="420" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="fsm_outputs" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#A15D16;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.4806451612903226;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fsm" target="out_fsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label13" value="3 + 3 + 2 + 1 + 1 bit" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#A15D16;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1344" y="431" width="166" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_outputs" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#247755;strokeWidth=2;endArrow=block;endFill=1;jettySize=auto;orthogonalLoop=1;exitX=1;exitY=0.4838709677419355;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp" target="out_dp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label14" value="4 + 4 + 1 bit" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#247755;fontStyle=0;spacing=3;fillColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1318" y="885" width="160" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="label15" value="Garis putus-putus = clock/reset atau batas core · Sinyal tanpa rentang = 1 bit · Titik = cabang net · P = ped_req_flag" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#637286;fontStyle=0;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="1122" width="1760" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="label16" value="Sumber: rtl/traffic_core.v, input_sync_debounce.v, fsm_controller.v, datapath.v · main 34af434" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#637286;fontStyle=0;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="1150" width="1770" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

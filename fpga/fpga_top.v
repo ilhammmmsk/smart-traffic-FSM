@@ -1,4 +1,4 @@
-module fpga_top (
+module fpga_top #(parameter integer DIV_MAX = 49_999_999) (
     input  wire       CLOCK_50,
     input  wire [1:0] KEY,
     input  wire [9:0] SW,
@@ -9,10 +9,10 @@ module fpga_top (
     reg [25:0] cnt_50m;
     always @(posedge CLOCK_50 or negedge KEY[0]) begin
         if (!KEY[0]) cnt_50m <= 26'd0;
-        else cnt_50m <= (cnt_50m == 26'd49_999_999) ? 26'd0 : cnt_50m + 26'd1;
+        else cnt_50m <= (cnt_50m == DIV_MAX) ? 26'd0 : cnt_50m + 26'd1;
     end
-    wire tick_1hz = (cnt_50m == 26'd49_999_999);
-    wire tick_2hz = (cnt_50m == 26'd24_999_999) || (cnt_50m == 26'd49_999_999);
+    wire tick_1hz = (cnt_50m == DIV_MAX);
+    wire tick_2hz = (cnt_50m == (DIV_MAX/2)) || (cnt_50m == DIV_MAX);
 
     wire [2:0] light_a, light_b;
     wire [1:0] light_ped;
@@ -49,3 +49,4 @@ module fpga_top (
         else begin HEX1 = bcd_to_7seg(bcd_tens); HEX0 = bcd_to_7seg(bcd_ones); end
     end
 endmodule
+

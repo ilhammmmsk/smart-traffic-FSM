@@ -28,3 +28,8 @@ asic/runs/
 .DS_Store
 Thumbs.db
 .vscode/
+# Simulation artifacts
+work/
+transcript
+vsim.wlf
+fpga/desim_proj/

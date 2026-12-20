@@ -48,3 +48,25 @@ iverilog -Wall -g2012 -o sim_check.out rtl/*.v
 iverilog -Wall -g2012 -o sim.out rtl/*.v tb/tb_traffic_core.v
 vvp sim.out
 gtkwave wave.vcd
+
+```
+
+## 5. Hasil Simulasi & Dokumentasi Visual
+
+### Waveform Simulasi (GTKWave)
+Pengujian fungsional seluruh mode operasi menggunakan *self-checking testbench* (`tb/tb_traffic_core.v`):
+
+![Waveform Semua Mode](docs/screenshots/gtkwave_all_modes.png)
+
+### Simulasi Board FPGA (DESim)
+Mapping kontrol pada panel DESim:
+- **LED (`[9:0]`):** `[9]` = `ind_ped_wait`, `[8]` = `ind_ext_active`, `[7:6]` = `light_ped`, `[5:3]` = `light_b`, `[2:0]` = `light_a`.
+- **Switches:** `SW[9]` = `sw_night`, `SW[1]` = `sw_dense_b`, `SW[0]` = `sw_dense_a`.
+- **Push Buttons (Active-Low):** `KEY[1]` = `btn_ped`, `KEY[0]` = `rst_n`.
+
+| Skenario Mode | Kondisi Input Utama | Indikator LED Aktif | 7-Segment | Tangkapan Layar |
+| :--- | :--- | :--- | :--- | :--- |
+| **Normal (Jalur B Hijau)** | Semua SW `0`, KEY `1` | Jalur B Hijau (`[3]`), Jalur A Merah (`[2]`), Penyeberang Merah (`[6]`) | Aktif | ![Jalur B Hijau](docs/screenshots/desim_hijau_jalur_b.png) |
+| **Permintaan Penyeberang** | `KEY[1]` ditekan | `ind_ped_wait` (`[9]`) menyala menunggu fase aman | Aktif | ![Penyeberang](docs/screenshots/desim_ped_wait.png) |
+| **Perpanjangan Hijau (Padat)** | `SW[0] = 1` saat Jalur A hijau | `ind_ext_active` (`[8]`), Jalur A Hijau (`[0]`), Jalur B & Penyeberang Merah (`[5],[6]`) | Aktif | ![Padat](docs/screenshots/desim_dense_ext.png) |
+| **Mode Malam** | `SW[9] = 1` (override) | Kuning berkedip (`[4],[1]`), Penyeberang Merah (`[6]`) | Padam | ![Mode Malam](docs/screenshots/desim_night_mode.png) |

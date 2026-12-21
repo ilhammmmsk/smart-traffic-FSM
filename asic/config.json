@@ -1,0 +1,6 @@
+{
+  "DESIGN_NAME": "traffic_core",
+  "VERILOG_FILES": "dir::../rtl/*.v",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20
+}
